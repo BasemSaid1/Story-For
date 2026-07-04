@@ -36,7 +36,6 @@ export default function SceneFinal({ config }: SceneFinalProps) {
     const pieces: ConfettiPiece[] = [];
     for (let i = 0; i < 80; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const velocity = Math.random() * 250 + 100;
       pieces.push({
         id: `c_${Date.now()}_${i}_${Math.random()}`,
         x: 50, // center percentages

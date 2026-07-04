@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import type { AppConfig } from "../types";
 
 interface SceneTimelineProps {
@@ -9,7 +9,7 @@ interface SceneTimelineProps {
 export default function SceneTimeline({ config, onNext }: SceneTimelineProps) {
   const milestones = config.milestones;
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -19,7 +19,7 @@ export default function SceneTimeline({ config, onNext }: SceneTimelineProps) {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, x: -20 },
     visible: {
       opacity: 1,

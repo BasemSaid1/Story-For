@@ -5,8 +5,6 @@ import {
   BookOpen,
   Clock,
   Heart,
-  Music,
-  Settings,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -25,7 +23,6 @@ const LOCAL_STORAGE_KEY = "nocturne_love_story_config";
 
 export default function App() {
   const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [currentScene, setCurrentScene] = useState<number>(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
 
@@ -56,11 +53,6 @@ export default function App() {
       }
     }
   }, [config.musicUrl]);
-
-  const handleSaveConfig = (newConfig: AppConfig) => {
-    setConfig(newConfig);
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newConfig));
-  };
 
   const handleToggleMusic = () => {
     if (!audioRef.current) return;

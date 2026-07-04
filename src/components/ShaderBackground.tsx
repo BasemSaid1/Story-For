@@ -9,8 +9,8 @@ export default function ShaderBackground() {
 
     let animationFrameId: number;
 
-    const gl =
-      canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    const gl = (canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl")) as WebGLRenderingContext | null;
     if (!gl) return;
 
     // Sync drawing buffer size

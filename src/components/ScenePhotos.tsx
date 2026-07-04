@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import type { AppConfig } from "../types";
 
 interface ScenePhotosProps {
@@ -9,7 +9,7 @@ interface ScenePhotosProps {
 export default function ScenePhotos({ config, onNext }: ScenePhotosProps) {
   const images = config.memoryImages;
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -19,7 +19,7 @@ export default function ScenePhotos({ config, onNext }: ScenePhotosProps) {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, scale: 0.8, rotate: -5 },
     visible: {
       opacity: 1,
